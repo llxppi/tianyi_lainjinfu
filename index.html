@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>天意炼金釜</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+<script id="tailwind-config">
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        "surface": "#fdf7ff", "background": "#fdf7ff",
+        "surface-dim": "#e0d4ff", "surface-bright": "#fdf7ff",
+        "surface-container-lowest": "#ffffff", "surface-container-low": "#f8f1ff",
+        "surface-container": "#f2eaff", "surface-container-high": "#ede4ff",
+        "surface-container-highest": "#e8deff", "surface-variant": "#e8deff",
+        "on-surface": "#1f1244", "on-surface-variant": "#4d4636",
+        "inverse-surface": "#34285a", "inverse-on-surface": "#f5eeff",
+        "outline": "#7e7664", "outline-variant": "#d0c6b0",
+        "primary": "#735c00", "on-primary": "#ffffff",
+        "primary-container": "#ffd966", "on-primary-container": "#765e00",
+        "primary-fixed": "#ffe088", "primary-fixed-dim": "#e7c353",
+        "inverse-primary": "#e7c353",
+        "secondary": "#635882", "on-secondary": "#ffffff",
+        "secondary-container": "#dbcdfe", "on-secondary-container": "#60557f",
+        "secondary-fixed": "#e8ddff", "secondary-fixed-dim": "#cdbff0",
+        "tertiary": "#675e41", "on-tertiary": "#ffffff",
+        "tertiary-container": "#e8dcb7", "on-tertiary-container": "#696043",
+        "error": "#ba1a1a", "on-error": "#ffffff",
+        "error-container": "#ffdad6", "on-error-container": "#93000a",
+      },
+      borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+      fontFamily: {
+        "display-magic": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"],
+        "headline-lg-mobile": ["Plus Jakarta Sans"], "body-md": ["Quicksand"], "label-caps": ["Quicksand"],
+      },
+      fontSize: {
+        "display-magic": ["42px", { lineHeight: "52px", letterSpacing: "-0.02em", fontWeight: "800" }],
+        "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "700" }],
+        "headline-lg-mobile": ["28px", { lineHeight: "34px", fontWeight: "700" }],
+        "body-md": ["18px", { lineHeight: "28px", fontWeight: "500" }],
+        "label-caps": ["14px", { lineHeight: "20px", fontWeight: "700" }],
+      },
+    },
+  },
+}
+</script>
+</head>
+<body class="bg-background min-h-screen text-on-surface font-body-md overflow-hidden md:overflow-hidden">
+
+<!-- Background -->
+<div class="fixed inset-0 z-0 bg-gradient-to-br from-[#fdf7ff] via-[#fffbeb] to-[#f2eaff] overflow-hidden">
+  <div class="particle w-12 h-12" style="left:10%;top:20%;animation-duration:18s;animation-delay:0s"></div>
+  <div class="particle w-8 h-8"  style="left:80%;top:15%;animation-duration:22s;animation-delay:4s"></div>
+  <div class="particle w-16 h-16" style="left:45%;top:85%;animation-duration:15s;animation-delay:2s"></div>
+  <div class="particle w-6 h-6"  style="left:20%;top:70%;animation-duration:20s;animation-delay:7s"></div>
+  <div class="particle w-10 h-10" style="left:75%;top:60%;animation-duration:17s;animation-delay:1s"></div>
+  <div class="particle w-5 h-5"  style="left:60%;top:40%;animation-duration:25s;animation-delay:9s"></div>
+</div>
+
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-2 bg-surface/40 backdrop-blur-xl border-b border-white/20 shadow-[0_0_20px_rgba(115,92,0,0.08)]">
+  <div class="flex items-center gap-3">
+    <div class="flex flex-col">
+      <h1 class="text-xl font-extrabold text-primary font-headline-lg tracking-tight leading-tight">天意炼金釜</h1>
+      <p class="text-xs text-on-surface-variant/70 font-label-caps -mt-0.5">万物皆可合成 · 结果全凭天意</p>
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+      <div class="flex gap-1.5 items-center bg-white/50 px-3 py-1.5 rounded-full border border-white/40">
+        <span class="material-symbols-outlined text-primary text-base">auto_awesome</span>
+        <span class="font-bold text-primary text-sm">天意值 <span id="tianyi-value">0</span></span>
+      </div>
+    </div>
+</header>
+
+<!-- Main -->
+<main class="relative z-10 pt-16 h-screen flex gap-4 px-4 pb-4 pb-20 md:pb-4">
+
+  <!-- Left Sidebar: Nav -->
+  <aside class="hidden lg:flex flex-col w-64 h-full py-4 glass-panel rounded-xl shrink-0">
+    <div class="px-4 mb-6 flex items-center gap-3">
+      <div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-2xl">🧙</div>
+      <div>
+        <h3 class="font-bold text-primary text-sm">天意炼金术师</h3>
+        <p class="text-xs text-on-surface-variant">万物皆可合成</p>
+      </div>
+    </div>
+    <nav class="flex flex-col gap-1 px-2">
+      <a data-nav="cauldron" class="flex items-center gap-3 py-2.5 px-4 bg-secondary-container text-on-secondary-container rounded-xl transition-all duration-200 cursor-pointer">
+        <span class="material-symbols-outlined text-xl">science</span>
+        <span class="font-bold text-sm">炼金台</span>
+      </a>
+      <a data-nav="history" class="flex items-center gap-3 py-2.5 px-4 text-on-surface-variant hover:bg-surface-variant/50 rounded-xl transition-all duration-200 cursor-pointer">
+        <span class="material-symbols-outlined text-xl">history</span>
+        <span class="font-bold text-sm">合成历史</span>
+      </a>
+      <a data-nav="codex" class="flex items-center gap-3 py-2.5 px-4 text-on-surface-variant hover:bg-surface-variant/50 rounded-xl transition-all duration-200 cursor-pointer">
+        <span class="material-symbols-outlined text-xl">auto_stories</span>
+        <span class="font-bold text-sm">稀有图鉴</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Center: Cauldron / History / Codex -->
+  <section class="flex-1 flex flex-col glass-panel rounded-xl overflow-hidden">
+
+    <!-- Cauldron View -->
+    <div id="view-cauldron" class="flex-1 flex flex-col items-center justify-center p-6 relative">
+      <!-- Mobile nav tabs -->
+      <div class="lg:hidden flex gap-2 mb-4 self-stretch">
+        <button data-nav="cauldron" class="flex-1 py-2 text-xs font-bold rounded-full bg-secondary-container text-on-secondary-container">炼金台</button>
+        <button data-nav="history" class="flex-1 py-2 text-xs font-bold rounded-full text-on-surface-variant bg-white/40">历史</button>
+        <button data-nav="codex"   class="flex-1 py-2 text-xs font-bold rounded-full text-on-surface-variant bg-white/40">图鉴</button>
+      </div>
+
+      <h2 class="text-display-magic font-display-magic text-primary mb-1 text-center">天意炉心</h2>
+      <p class="text-secondary font-bold mb-8 text-center text-sm">日常万物入釜，未知奇妙诞生</p>
+
+      <!-- Cauldron + Slots -->
+      <div class="flex flex-col items-center gap-2 md:gap-3 mb-6">
+        <!-- Top row: slot-2 (3-slot only) -->
+        <div id="slot-2" class="w-14 h-14 md:w-20 md:h-20 rounded-xl border-2 border-dashed border-primary/40 bg-white/20 glass-panel flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
+          <span class="material-symbols-outlined text-2xl md:text-4xl text-primary/40">add</span>
+        </div>
+        <!-- Middle row: slot-0 + cauldron + slot-1 -->
+        <div class="flex items-center gap-3 md:gap-6">
+          <div id="slot-0" class="w-14 h-14 md:w-20 md:h-20 rounded-xl border-2 border-dashed border-primary/40 bg-white/20 glass-panel flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
+            <span class="material-symbols-outlined text-2xl md:text-4xl text-primary/40">add</span>
+          </div>
+          <!-- Cauldron -->
+          <div id="cauldron-img" class="relative w-32 h-32 md:w-52 md:h-52 cauldron-float group cursor-pointer shrink-0">
+            <div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl scale-110 opacity-50 group-hover:opacity-100 transition-opacity"></div>
+            <div class="relative w-full h-full glass-panel rounded-full overflow-hidden shadow-2xl">
+              <img src="unnamed.png" alt="炼金釜" class="w-full h-full object-cover"/>
+            </div>
+            <!-- Bubble particles -->
+            <div class="absolute inset-0 pointer-events-none">
+              <div class="cauldron-bubble w-2 h-2" style="bottom:55%;left:44%;animation-delay:0s"></div>
+              <div class="cauldron-bubble w-1.5 h-1.5" style="bottom:53%;left:52%;animation-delay:1s"></div>
+              <div class="cauldron-bubble w-2 h-2" style="bottom:57%;left:48%;animation-delay:2s"></div>
+            </div>
+          </div>
+          <div id="slot-1" class="w-14 h-14 md:w-20 md:h-20 rounded-xl border-2 border-dashed border-primary/40 bg-white/20 glass-panel flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
+            <span class="material-symbols-outlined text-2xl md:text-4xl text-primary/40">add</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="synthesize-btn" disabled
+        class="px-12 py-4 bg-gradient-to-r from-primary-container via-primary-fixed to-primary-container text-on-primary-container text-xl font-bold rounded-full bubbly-button bubble-glow hover:scale-105 active:scale-95 transition-transform opacity-50 cursor-not-allowed">
+        天意合成
+      </button>
+      <p class="mt-3 text-xs text-on-surface-variant/60 hidden md:block">点击右侧素材或在槽位直接输入自定义素材，点击槽位可移除</p>
+      <p class="mt-3 text-xs text-on-surface-variant/60 md:hidden">点右下角背包选素材，或直接点击槽位输入自定义素材，点击已填槽位可移除</p>
+    </div>
+
+    <!-- History View -->
+    <div id="view-history" class="hidden flex-1 flex flex-col p-6 overflow-hidden">
+      <div class="lg:hidden flex gap-2 mb-4 self-stretch">
+        <button data-nav="cauldron" class="flex-1 py-2 text-xs font-bold rounded-full text-on-surface-variant bg-white/40">炼金台</button>
+        <button data-nav="history" class="flex-1 py-2 text-xs font-bold rounded-full bg-secondary-container text-on-secondary-container">历史</button>
+        <button data-nav="codex"   class="flex-1 py-2 text-xs font-bold rounded-full text-on-surface-variant bg-white/40">图鉴</button>
+      </div>
+      <h2 class="text-xl font-bold text-primary mb-4 font-headline-lg">合成历史</h2>
+      <div id="history-list" class="flex-1 overflow-y-auto custom-scrollbar pr-1"></div>
+    </div>
+
+    <!-- Codex View -->
+    <div id="view-codex" class="hidden flex-1 flex flex-col p-6 overflow-hidden">
+      <div class="lg:hidden flex gap-2 mb-4 self-stretch">
+        <button data-nav="cauldron" class="flex-1 py-2 text-xs font-bold rounded-full text-on-surface-variant bg-white/40">炼金台</button>
+        <button data-nav="history" class="flex-1 py-2 text-xs font-bold rounded-full text-on-surface-variant bg-white/40">历史</button>
+        <button data-nav="codex"   class="flex-1 py-2 text-xs font-bold rounded-full bg-secondary-container text-on-secondary-container">图鉴</button>
+      </div>
+      <h2 class="text-xl font-bold text-primary mb-1 font-headline-lg">稀有图鉴</h2>
+      <p class="text-xs text-on-surface-variant mb-4">收录幻想与抽象级产物</p>
+      <div id="codex-list" class="flex-1 overflow-y-auto custom-scrollbar pr-1"></div>
+    </div>
+  </section>
+
+  <!-- Right Sidebar: Inventory (desktop) -->
+  <aside id="inventory-sidebar" class="hidden md:flex w-72 xl:w-80 flex-col glass-panel rounded-xl overflow-hidden shrink-0">
+    <div class="p-4 bg-primary-container/30 border-b border-white/30">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-bold text-primary font-headline-lg-mobile text-base">素材仓库</h3>
+        <span id="inventory-count" class="text-label-caps bg-white/60 px-2 py-0.5 rounded-full text-primary border border-primary/20 text-xs">0 / 200</span>
+      </div>
+      <!-- Search -->
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <span class="material-symbols-outlined text-primary/60 text-lg">search</span>
+        </div>
+        <input id="material-search-input" type="text" placeholder="搜索素材…"
+          class="w-full pl-9 pr-4 py-2 bg-white/40 border border-white/60 rounded-full text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:bg-white/60 transition-all"/>
+        <div id="search-action-container" class="hidden absolute top-full left-0 right-0 mt-2 z-20 space-y-2">
+          <button id="create-item-btn" class="w-full flex items-center justify-center gap-2 p-2.5 bg-primary-container text-on-primary-container font-bold rounded-xl shadow-lg hover:scale-[1.02] active:scale-95 transition-transform border border-white/40 text-sm">
+            <span class="material-symbols-outlined text-base">add_circle</span>
+            创建"<span id="custom-item-name"></span>"
+          </button>
+          <button id="analyze-item-btn" class="hidden w-full flex items-center justify-center gap-2 p-2.5 bg-secondary-container text-on-secondary-container font-bold rounded-xl shadow-lg hover:scale-[1.02] active:scale-95 transition-transform border border-white/40 text-sm">
+            <span class="material-symbols-outlined text-sm">search</span> 分析特性
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Category Tabs -->
+    <div id="category-tabs" class="flex gap-1.5 px-3 py-2 border-b border-white/20 overflow-x-auto custom-scrollbar"></div>
+    <div class="flex-1 overflow-y-auto p-3 custom-scrollbar">
+      <div id="inventory-grid" class="grid grid-cols-3 gap-2"></div>
+    </div>
+  </aside>
+</main>
+
+<!-- Result Modal -->
+<div id="result-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm p-4">
+  <div id="result-modal" class="result-card glass-panel rounded-2xl p-6 w-full max-w-md relative">
+    <button id="result-close" class="absolute top-3 right-3 text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <div class="text-center mb-4">
+      <p class="text-xs text-on-surface-variant mb-1">🧪 天意炼金结果</p>
+      <h2 id="result-name" class="text-2xl font-extrabold font-display-magic mb-1"></h2>
+      <span id="result-rarity" class="text-xs px-3 py-1 rounded-full font-bold"></span>
+    </div>
+    <div class="mb-4 flex justify-center">
+      <div id="result-image-placeholder" class="w-40 h-40 rounded-xl bg-surface-container flex flex-col items-center justify-center gap-2 text-on-surface-variant/60">
+        <span class="material-symbols-outlined text-3xl animate-spin">progress_activity</span>
+        <span class="text-xs">图片生成中…</span>
+      </div>
+      <img id="result-image" src="" alt="合成产物" class="hidden w-40 h-40 object-cover rounded-xl shadow-lg"/>
+    </div>
+    <div class="space-y-3 text-sm">
+      <div class="glass-panel rounded-xl p-3">
+        <p class="text-xs font-bold text-on-surface-variant mb-1">投入物品</p>
+        <p id="result-input" class="text-on-surface"></p>
+      </div>
+      <div class="glass-panel rounded-xl p-3">
+        <p class="text-xs font-bold text-on-surface-variant mb-1">外形</p>
+        <p id="result-appearance" class="text-on-surface"></p>
+      </div>
+      <div class="glass-panel rounded-xl p-3">
+        <p class="text-xs font-bold text-on-surface-variant mb-1">能力/特性</p>
+        <p id="result-ability" class="text-on-surface"></p>
+      </div>
+      <div class="glass-panel rounded-xl p-3 bg-secondary-container/30">
+        <p class="text-xs font-bold text-secondary mb-1">天意解析</p>
+        <p id="result-interpretation" class="text-secondary italic"></p>
+      </div>
+    </div>
+    <button id="result-close-btn" class="mt-4 w-full py-3 bg-gradient-to-r from-primary-container to-primary-fixed text-on-primary-container font-bold rounded-full bubbly-button hover:scale-[1.02] active:scale-95 transition-transform">
+      收入图鉴
+    </button>
+  </div>
+</div>
+
+<!-- Item Analysis Modal -->
+<div id="item-analysis-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+  <div id="item-analysis-modal" class="glass-panel rounded-2xl p-6 w-full max-w-sm relative">
+    <button id="item-analysis-close" class="absolute top-3 right-3 text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <h2 class="text-xl font-bold text-primary mb-1 font-headline-lg">🔍 物品分析</h2>
+    <p class="text-xs text-on-surface-variant mb-4">AI 为你解析这件物品的特性~</p>
+    <div id="item-analysis-content" class="space-y-3"></div>
+  </div>
+</div>
+
+<!-- Mobile: Inventory Drawer -->
+<div id="inventory-drawer" class="md:hidden fixed inset-0 z-40 pointer-events-none">
+  <!-- Backdrop -->
+  <div id="drawer-backdrop" class="absolute inset-0 bg-black/30 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+  <!-- Panel -->
+  <div id="drawer-panel" class="absolute bottom-0 left-0 right-0 h-[75vh] flex flex-col glass-panel rounded-t-2xl translate-y-full transition-transform duration-300 overflow-hidden">
+    <div class="p-4 bg-primary-container/30 border-b border-white/30">
+      <div class="w-10 h-1 bg-on-surface-variant/30 rounded-full mx-auto mb-3"></div>
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-bold text-primary font-headline-lg-mobile text-base">素材仓库</h3>
+        <span id="inventory-count-mobile" class="text-label-caps bg-white/60 px-2 py-0.5 rounded-full text-primary border border-primary/20 text-xs">0 / 200</span>
+      </div>
+      <div class="relative">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <span class="material-symbols-outlined text-primary/60 text-lg">search</span>
+        </div>
+        <input id="material-search-input-mobile" type="text" placeholder="搜索素材…"
+          class="w-full pl-9 pr-4 py-2 bg-white/40 border border-white/60 rounded-full text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:bg-white/60 transition-all"/>
+        <div id="search-action-container-mobile" class="hidden absolute top-full left-0 right-0 mt-2 z-20 space-y-2">
+          <button id="create-item-btn-mobile" class="w-full flex items-center justify-center gap-2 p-2.5 bg-primary-container text-on-primary-container font-bold rounded-xl shadow-lg text-sm">
+            <span class="material-symbols-outlined text-base">add_circle</span>
+            创建"<span id="custom-item-name-mobile"></span>"
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="category-tabs-mobile" class="flex gap-1.5 px-3 py-2 border-b border-white/20 overflow-x-auto custom-scrollbar"></div>
+    <div class="flex-1 overflow-y-auto p-3 custom-scrollbar">
+      <div id="inventory-grid-mobile" class="grid grid-cols-4 gap-2"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile: Bottom FAB to open inventory -->
+<button id="open-inventory-btn" class="md:hidden fixed bottom-4 right-4 z-30 w-14 h-14 bg-gradient-to-br from-primary-container to-primary-fixed rounded-full shadow-xl flex items-center justify-center bubble-glow">
+  <span class="material-symbols-outlined text-primary text-2xl">inventory_2</span>
+</button>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-5 py-2.5 rounded-full text-sm font-bold shadow-xl opacity-0 translate-y-4 pointer-events-none"></div>
+
+<!-- Tutorial Modal -->
+<div id="tutorial-overlay" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+  <div class="glass-panel result-card rounded-2xl p-6 w-full max-w-sm">
+    <div class="text-center mb-4">
+      <div class="text-4xl mb-2">🧙</div>
+      <h2 class="text-xl font-extrabold text-primary font-display-magic mb-1">欢迎来到天意炼金釜</h2>
+      <p class="text-xs text-on-surface-variant">万物皆可合成，结果全凭天意</p>
+    </div>
+    <div class="space-y-3 text-sm mb-5">
+      <div class="glass-panel rounded-xl p-3 flex gap-3 items-start">
+        <span class="text-lg shrink-0">1️⃣</span>
+        <p class="text-on-surface">从右侧素材库选择物品，或直接点击槽位<strong>输入任意自定义素材</strong>投入炼金釜</p>
+      </div>
+      <div class="glass-panel rounded-xl p-3 flex gap-3 items-start">
+        <span class="text-lg shrink-0">2️⃣</span>
+        <p class="text-on-surface">可选 2～3 个槽位，点击已填槽位可移除素材</p>
+      </div>
+      <div class="glass-panel rounded-xl p-3 flex gap-3 items-start">
+        <span class="text-lg shrink-0">3️⃣</span>
+        <p class="text-on-surface">点击「天意合成」，AI 随机生成产物并配图</p>
+      </div>
+      <div class="glass-panel rounded-xl p-3">
+        <p class="text-xs font-bold text-on-surface-variant mb-2">稀有度分级</p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="rarity-普通 text-xs px-2 py-0.5 rounded-full font-bold">普通 60%</span>
+          <span class="rarity-趣味 text-xs px-2 py-0.5 rounded-full font-bold">趣味 25%</span>
+          <span class="rarity-幻想 text-xs px-2 py-0.5 rounded-full font-bold">幻想 12%</span>
+          <span class="rarity-抽象 text-xs px-2 py-0.5 rounded-full font-bold">抽象 3%</span>
+        </div>
+      </div>
+      <div class="glass-panel rounded-xl p-3 flex gap-3 items-start">
+        <span class="text-lg shrink-0">4️⃣</span>
+        <p class="text-on-surface">幻想、抽象级产物自动收入<strong>稀有图鉴</strong>，其余产物也可手动收藏</p>
+      </div>
+    </div>
+    <button id="tutorial-close-btn" class="w-full py-3 bg-gradient-to-r from-primary-container to-primary-fixed text-on-primary-container font-bold rounded-full bubbly-button hover:scale-[1.02] active:scale-95 transition-transform">
+      开始炼金！
+    </button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Drawer open/close
+  const drawer = document.getElementById('inventory-drawer');
+  const backdrop = document.getElementById('drawer-backdrop');
+  const panel = document.getElementById('drawer-panel');
+  const openBtn = document.getElementById('open-inventory-btn');
+
+  function openDrawer() {
+    drawer.classList.remove('pointer-events-none');
+    backdrop.style.opacity = '1';
+    panel.style.transform = 'translateY(0)';
+  }
+  function closeDrawer() {
+    backdrop.style.opacity = '0';
+    panel.style.transform = 'translateY(100%)';
+    setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+  }
+
+  openBtn.addEventListener('click', openDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+
+  // Mobile search/create
+  const mobileSearch = document.getElementById('material-search-input-mobile');
+  const mobileActionContainer = document.getElementById('search-action-container-mobile');
+  const mobileCustomName = document.getElementById('custom-item-name-mobile');
+  const mobileCreateBtn = document.getElementById('create-item-btn-mobile');
+
+  mobileSearch.addEventListener('input', () => {
+    const val = mobileSearch.value.trim();
+    mobileCustomName.textContent = val;
+    mobileActionContainer.classList.toggle('hidden', !val);
+    if (typeof renderInventoryMobile === 'function') renderInventoryMobile(val);
+  });
+  mobileSearch.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const val = mobileSearch.value.trim();
+      if (val) { addToSlot(val); mobileSearch.value = ''; mobileActionContainer.classList.add('hidden'); closeDrawer(); }
+    }
+  });
+  mobileCreateBtn.addEventListener('click', () => {
+    const val = mobileSearch.value.trim();
+    if (val) { addToSlot(val); mobileSearch.value = ''; mobileActionContainer.classList.add('hidden'); closeDrawer(); }
+  });
+});
+</script>
+</body>
+</html>

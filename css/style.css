@@ -1,0 +1,230 @@
+/* Glass Panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 24px rgba(115, 92, 0, 0.06);
+}
+
+/* Particles */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 217, 102, 0.6), rgba(163, 130, 255, 0.3));
+  animation: float linear infinite;
+  pointer-events: none;
+}
+@keyframes float {
+  0%   { transform: translateY(0) scale(1);   opacity: 0.5; }
+  50%  { transform: translateY(-40px) scale(1.1); opacity: 0.8; }
+  100% { transform: translateY(0) scale(1);   opacity: 0.5; }
+}
+
+/* Bubbly Button */
+.bubbly-button {
+  position: relative;
+  overflow: hidden;
+}
+.bubbly-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.4) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.bubbly-button:active::after { opacity: 1; }
+
+/* Bubble Glow */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(231, 195, 83, 0.4), 0 0 24px rgba(231, 195, 83, 0.2); }
+  50%       { box-shadow: 0 0 20px rgba(231, 195, 83, 0.7), 0 0 40px rgba(231, 195, 83, 0.3); }
+}
+.bubble-glow { animation: glow-pulse 2.5s ease-in-out infinite; }
+
+/* Result Card */
+.result-card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 40px rgba(115, 92, 0, 0.12);
+}
+
+/* Cauldron Float */
+@keyframes cauldron-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-10px) rotate(1deg); }
+}
+.cauldron-float { animation: cauldron-float 6s ease-in-out infinite; }
+
+/* Cauldron Bubble Particles */
+@keyframes cauldron-bubble {
+  0%   { transform: translateY(0) scale(1); opacity: 0; }
+  50%  { opacity: 0.6; }
+  100% { transform: translateY(-80px) scale(1.5); opacity: 0; }
+}
+.cauldron-bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(115,92,0,0.25);
+  background: rgba(255,255,255,0.15);
+  pointer-events: none;
+  animation: cauldron-bubble 3s ease-in infinite;
+}
+
+/* Burst / Gather Particles */
+.burst-particle, .gather-particle {
+  position: fixed;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100;
+}
+.burst-particle  { animation: burst-out  0.6s ease-out forwards; }
+.gather-particle { animation: gather-in  0.7s cubic-bezier(0.4,0,1,1) forwards; }
+@keyframes burst-out {
+  0%   { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+@keyframes gather-in {
+  0%   { transform: translate(0,0) scale(1.2); opacity: 1; }
+  70%  { opacity: 0.8; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+/* Cauldron shockwave ring */
+.cauldron-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid rgba(231,195,83,0.8);
+  pointer-events: none;
+  animation: ring-expand 0.8s ease-out forwards;
+}
+@keyframes ring-expand {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes cauldron-spin {
+  0%   { transform: scale(1);    filter: drop-shadow(0 0 8px rgba(231,195,83,0.6)); }
+  30%  { transform: scale(1.12); filter: drop-shadow(0 0 32px rgba(231,195,83,1)) drop-shadow(0 0 60px rgba(163,130,255,0.7)); }
+  60%  { transform: scale(0.95); filter: drop-shadow(0 0 20px rgba(231,195,83,0.8)); }
+  80%  { transform: scale(1.05); filter: drop-shadow(0 0 16px rgba(231,195,83,0.6)); }
+  100% { transform: scale(1);    filter: drop-shadow(0 0 8px rgba(231,195,83,0.4)); }
+}
+.cauldron-spinning { animation: cauldron-spin 1.2s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(115, 92, 0, 0.25); border-radius: 9999px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(115, 92, 0, 0.45); }
+
+/* Rarity Badges */
+.rarity-普通  { background: #e5e7eb; color: #374151; }
+.rarity-趣味  { background: #d1fae5; color: #065f46; }
+.rarity-幻想  { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; border: 1px solid #f59e0b; }
+.rarity-抽象  { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #991b1b; border: 1px solid #ef4444;
+                box-shadow: 0 0 12px rgba(239, 68, 68, 0.3); }
+
+/* Slot filled state */
+.slot-filled {
+  border-style: solid !important;
+  border-color: rgba(115, 92, 0, 0.5) !important;
+  background: rgba(255, 217, 102, 0.2) !important;
+}
+
+/* Variant list */
+.variant-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 4px 2px;
+}
+.variant-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(115, 92, 0, 0.1);
+  color: #735c00;
+  cursor: pointer;
+  border: 1px solid rgba(115, 92, 0, 0.2);
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.variant-chip:hover {
+  background: rgba(115, 92, 0, 0.2);
+  transform: scale(1.05);
+}
+
+/* Slot count toggle */
+.slot-toggle-btn {
+  padding: 4px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1.5px solid rgba(115, 92, 0, 0.3);
+  color: #735c00;
+  background: rgba(255,255,255,0.4);
+}
+.slot-toggle-btn.active {
+  background: #ffd966;
+  border-color: #735c00;
+  color: #735c00;
+}
+
+/* Image placeholder / result fade transition */
+#result-image-placeholder, #result-image {
+  transition: opacity 0.4s ease;
+}
+#result-image-placeholder.fade-out, #result-image.fade-in-start {
+  opacity: 0;
+}
+
+/* Synthesize loading */
+.synth-loading {
+  opacity: 0.7 !important;
+  cursor: wait !important;
+  pointer-events: none;
+}
+
+/* History item */
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.4);
+  border: 1px solid rgba(255,255,255,0.6);
+  margin-bottom: 8px;
+}
+.history-item img {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Codex card */
+.codex-card {
+  border-radius: 14px;
+  background: rgba(255,255,255,0.4);
+  border: 1px solid rgba(255,255,255,0.6);
+  padding: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.codex-card:hover { transform: translateY(-2px); }
+.codex-card img {
+  width: 80px; height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0 auto 6px;
+  margin-bottom: 6px;
+}

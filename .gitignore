@@ -1,0 +1,6 @@
+.env
+node_modules
+*.zip
+桌面端design/
+移动端design/
+「天意炼金釜」小游戏 Claude 开发专用提示词（完整版）.md
